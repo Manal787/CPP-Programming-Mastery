@@ -144,6 +144,9 @@ void PrintClientRecordLine(sClient Client)
 }
 void ShowAllClientsScreen()
 {
+	vector<sClient>vClients =
+		LoadCleintsDataFromFile(ClientsFileName);
+
 	cout << "\n\t\t\t\t\tClient List (" << vClients.size() << ")Client(s).";
 	cout <<
 		"\n--------------------------------------------------------------";
@@ -281,7 +284,7 @@ bool DeleteClientByAccountNumber(string AccountNumber, vector<sClient>& vClients
 		if (Answer == 'y' || Answer == 'Y')
 		{
 			MarkClientForDeleteByAccountNumber(AccountNumber, vClients);
-			SaveClientDataToFile(ClientsFileName, vClients);
+			SaveCleintsDataToFile(ClientsFileName, vClients);
 			vClients = LoadCleintsDataFromFile(ClientsFileName);
 			cout << "\n\nClient Deleted Successfully.";
 			return true;
@@ -350,7 +353,7 @@ void ShowUpdateClientScreen()
 	vector <sClient> vClients =
 		LoadCleintsDataFromFile(ClientsFileName);
 	string AccountNumber = ReadClientAccountNumber();
-	UpdateClientByAccountNumber(AccountNumber, vClients)
+	UpdateClientByAccountNumber(AccountNumber, vClients);
 }
 void ShowAddNewClientsScreen()
 {
@@ -375,7 +378,7 @@ void ShowFindClientScreen()
 		cout << "\nClient with Account Number[" 
 		<< AccountNumber << "] is NOT Found!";
 }
-void ShowEndSreen()
+void ShowEndScreen()
 {
 	cout << "\n--------------------------------------\n";
 	cout << "\tProgram Ends  :-)";
@@ -420,20 +423,20 @@ void PerfromMainMenueOption(enMainMenueOptions MainMenueOption)
 
 		case enMainMenueOptions::eDeleteClient:
 	  	system("cls");
-		ShowDeleteClientsScreen();
+		ShowDeleteClientScreen();
 		GoBackToMainMenue();
 		break;
 
 
 		case enMainMenueOptions::eUpdateClient:
     	system("cls");
-		ShowUpdateClientsScreen();
+		ShowUpdateClientScreen();
 		GoBackToMainMenue();
 		break;
 
 		case enMainMenueOptions::eFindClient:
 		system("cls");
-		ShowFindClientsScreen();
+		ShowFindClientScreen();
 		GoBackToMainMenue();
 		break;
 
