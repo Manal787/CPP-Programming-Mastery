@@ -24,7 +24,7 @@ vector<string>SplitString(string S1, string Delim)//وظيفة الدالة تج
 {
 	vector<string>vString;
 
-	short pos = 0;
+	size_t pos = 0;
 	string sWord;
 
 	while ((pos = S1.find(Delim)) != std::string::npos)
@@ -72,7 +72,6 @@ string ConvertRecordToLine(sClient Client, string Seperator = "#//#")
 }
 bool ClientExistsByAccountNumber(string AccountNumber,string FileName)
 {
-	vector <sClient> vClients;
 	fstream MyFile;
 	MyFile.open(FileName, ios::in);//read Mode
 	if (MyFile.is_open())
@@ -87,7 +86,6 @@ bool ClientExistsByAccountNumber(string AccountNumber,string FileName)
 				MyFile.close();
 				return true;
 			}
-			vClients.push_back(Client);
 		}
 		MyFile.close();
 	}
@@ -168,7 +166,7 @@ void ShowAllClientsScreen()
 	{
 		PrintClientRecordLine(Client);
 		cout << endl;
-		cout << "\n------------------------------------------------------------";
+		cout << "\n---------------------------------------------------------";
 		cout << "--------------------------------------------------\n" << endl;
 	}
 }
@@ -295,6 +293,7 @@ bool DeleteClientByAccountNumber(string AccountNumber, vector<sClient>& vClients
 		cout << "\nClient with Account Number(" << AccountNumber << ") is NOT Found!";
 		return false;
 	}
+	return false;
 }
 bool UpdateClientByAccountNumber(string AccountNumber, vector<sClient>& vClients)
 {
